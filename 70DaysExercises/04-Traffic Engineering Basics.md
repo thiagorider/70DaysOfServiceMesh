@@ -42,7 +42,7 @@ cat istio-1.16.1/samples/bookinfo/networking/bookinfo-gateway.yaml
 ```
 ```
 marinow@mwm1mbp networking % cat bookinfo-gateway.yaml 
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: Gateway
 metadata:
   name: bookinfo-gateway
@@ -78,7 +78,7 @@ Virtual Services are the "how do we get there" set of rules for Istio. I view th
 Here is an example of a Virtual Service definition we'll be using for each of the microservices in our environment:
 
 ```
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: productpage
@@ -91,7 +91,7 @@ spec:
         host: productpage
         subset: v1
 ---
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: reviews
@@ -104,7 +104,7 @@ spec:
         host: reviews
         subset: v1
 ---
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: ratings
@@ -117,7 +117,7 @@ spec:
         host: ratings
         subset: v1
 ---
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: details
@@ -144,7 +144,7 @@ Looking at the Destination Rule Resource for the Reviews services we can see the
 This is how we know how to route to each version. VS tells us *where*, DR tells us *how* and *what to do*.
 
 ```
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
   name: reviews
@@ -212,7 +212,7 @@ Now, if I head over to my browser (I have a localhost DNS entry), I can get to b
 This is because I configured my virtual service resource to only route to **v1** of Reviews as seen in the configuration below.
 
 ```
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: reviews
@@ -233,7 +233,7 @@ Before I update it, let's look at it
 ```
 cat samples/bookinfo/networking/virtual-service-reviews-test-v2.yaml
 
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: reviews
@@ -281,7 +281,7 @@ Next, I'll quickly review the traffic-shifting we'll do.
 ```
 cat samples/bookinfo/networking/virtual-service-reviews-50-v3.yaml
 
-apiVersion: networking.istio.io/v1alpha3
+apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
   name: reviews
